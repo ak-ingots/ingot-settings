@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
     "Typing :: Typed",
 ]
-dependencies = ["ingots>=0.38.0,<0.39"]
+dependencies = ["ingots>=0.39.0,<0.40"]
 
 [project.optional-dependencies]
 yaml = ["PyYAML>=6.0.2,<7"]
