@@ -7,10 +7,11 @@ import typing as t
 import unittest
 from unittest import mock
 
-from ingot_settings.yaml import YamlFormat, YamlSettingsUnit
 from ingots.defaults import Project as DefaultsProject
-from ingots.puer import Project, Slot, create_entity
 from ingots.defaults.cli import CommandRunner
+from ingots.puer import Project, Slot, create_entity
+
+from ingot_settings.yaml import YamlFormat, YamlSettingsUnit
 
 
 class YamlProject(DefaultsProject):
