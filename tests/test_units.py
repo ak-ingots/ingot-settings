@@ -10,9 +10,8 @@ import typing as t
 import unittest
 from unittest import mock
 
-import ingot_settings
-from ingot_settings.yaml import YamlFileLoader, YamlFormat, YamlSettingsUnit
 from ingots.defaults import Project
+from ingots.defaults.cli import CommandRunner
 from ingots.defaults.settings import SettingsUnit
 from ingots.defaults.settings.configs import Configs, IntConfig
 from ingots.defaults.settings.loaders import (
@@ -22,7 +21,9 @@ from ingots.defaults.settings.loaders import (
     JsonFormat,
 )
 from ingots.puer import Slot
-from ingots.defaults.cli import CommandRunner
+
+import ingot_settings
+from ingot_settings.yaml import YamlFileLoader, YamlFormat, YamlSettingsUnit
 
 
 class HttpConfigs(Configs):
