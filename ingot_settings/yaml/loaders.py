@@ -31,13 +31,44 @@ class YamlFormat(BaseFormat):
     def parse(self, text: str) -> dict[str, object]:
         try:
             data = yaml.load(text, Loader=PlainLoader)
+        except yaml.MarkedYAMLError as error:
+            raise ValueError(describe_error(error)) from None
         except yaml.YAMLError as error:
             raise ValueError(str(error)) from None
+        except RecursionError:
+            raise ValueError("nested too deep") from None
         if data is None:
             return {}
         if not isinstance(data, dict):
             raise ValueError(f"not a YAML mapping but {type(data).__qualname__}")
         return data
+
+
+# the messages of PyYAML going on with a name of the file; a value starting
+# with "&" or "!" is one
+QUOTING = (
+    "found duplicate anchor",
+    "found undefined tag handle",
+    "duplicate tag handle",
+)
+
+
+def describe_error(error: yaml.MarkedYAMLError) -> str:
+    """
+    The error with its place, without what PyYAML quotes of the file in it,
+    the line and the names of :data:`QUOTING`: a secret may be there.
+    """
+    parts = []
+    for text, mark in (
+        (error.context, error.context_mark),
+        (error.problem, error.problem_mark),
+    ):
+        if text is not None:
+            text = next((item for item in QUOTING if text.startswith(item)), text)
+            if mark is not None:
+                text += f" in line {mark.line + 1}, column {mark.column + 1}"
+            parts.append(text)
+    return ", ".join(parts)
 
 
 class YamlFileLoader(FileLoader):
@@ -73,14 +104,18 @@ class PlainLoader(yaml.BaseLoader):
     def compose_node(self, parent: yaml.Node | None, index: t.Any) -> yaml.Node | None:
         if self.check_event(yaml.AliasEvent):
             event = self.peek_event()  # type: ignore[no-untyped-call]
-            node = self.anchors.get(event.anchor)  # undefined: the base fails
+            node = self.anchors.get(event.anchor)
+            if node is None:  # the base would tell its name, a secret maybe
+                raise yaml.composer.ComposerError(
+                    None, None, "found undefined alias", event.start_mark
+                )
             if isinstance(node, yaml.ScalarNode):
                 self.alias_budget -= len(node.value)
                 if self.alias_budget < 0:
                     raise yaml.composer.ComposerError(
                         None, None, "the aliases repeat too much", event.start_mark
                     )
-            elif node is not None:
+            else:
                 raise yaml.composer.ComposerError(
                     "found an alias",
                     event.start_mark,
@@ -93,7 +128,7 @@ class PlainLoader(yaml.BaseLoader):
     def construct_object(self, node: yaml.Node, deep: bool = False) -> t.Any:
         if node.tag != self.PLAIN_TAGS[type(node)]:
             raise yaml.constructor.ConstructorError(
-                None, None, f"found the tag {node.tag!r}", node.start_mark
+                None, None, "found the tag of a value", node.start_mark
             )
         return super().construct_object(node, deep=deep)
 
