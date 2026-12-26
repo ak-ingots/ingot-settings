@@ -2,6 +2,19 @@
 
 <!-- towncrier release notes start -->
 
+## [0.12.0] - 2026-12-26
+### Changed
+- Moved on to ingots 0.42: a value of an INI file is read as it is written, a `%`
+  in it included.
+
+### Fixed
+- A YAML file nested too deep is a problem of the file as any other: it stopped
+  the run with a `RecursionError`.
+
+### Security
+- A malformed YAML file is told by the line and the column: the warning and the
+  `ConfigsError` quoted the line, a secret in it included.
+
 ## [0.11.0] - 2026-12-24
 ### Changed
 - On ingots 0.40.
