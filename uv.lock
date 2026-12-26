@@ -226,7 +226,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ingots", specifier = ">=0.40.0,<0.41" },
+    { name = "ingots", specifier = ">=0.42.0,<0.43" },
     { name = "pyyaml", marker = "extra == 'yaml'", specifier = ">=6.0.2,<7" },
 ]
 provides-extras = ["yaml"]
@@ -247,11 +247,11 @@ dev = [
 
 [[package]]
 name = "ingots"
-version = "0.40.0"
+version = "0.42.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/0d/17/e401e026b594d78e4b0a19a9ae56c735437d71bfa72fc185043749c999ba/ingots-0.40.0.tar.gz", hash = "sha256:39cd6fc09eecd5869708acbfb89bac0c2e0f255f64659d1b107fdd3e0942beb4", size = 81703, upload-time = "2026-12-24T22:19:13.391Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/89/34674375f99c44f0456c54320c1399ae66030d48f5d8f260afdbbe89a8a4/ingots-0.42.0.tar.gz", hash = "sha256:eef10049081e9e6d855fc2ab9a89c09527d3318ba7de6a7f4de3f6de16eb74e3", size = 82775, upload-time = "2026-12-26T12:12:57.23Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/49/12/228271632b969d9802c132ff28b9b93869a877c51d8978cb408527663261/ingots-0.40.0-py3-none-any.whl", hash = "sha256:0d65d34af5f1aa0499f519f11eb69002a8560b8a59397e94ec3467e336e23713", size = 124425, upload-time = "2026-12-24T22:19:12.231Z" },
+    { url = "https://files.pythonhosted.org/packages/40/e5/18f1e79bc46a318fa1baf14394098edb51f3e19cb735f0275e90b5c84429/ingots-0.42.0-py3-none-any.whl", hash = "sha256:1b31c6a90b2944cd4fe0067cea96ff8e0b216ffebbd361146da6d5ffdd4505c3", size = 125565, upload-time = "2026-12-26T12:12:55.935Z" },
 ]
 
 [[package]]
