@@ -2,6 +2,10 @@
 
 <!-- towncrier release notes start -->
 
+## [0.13.0] - 2026-12-31
+### Changed
+- Moved on to ingots 0.43.
+
 ## [0.12.0] - 2026-12-26
 ### Changed
 - Moved on to ingots 0.42: a value of an INI file is read as it is written, a `%`
